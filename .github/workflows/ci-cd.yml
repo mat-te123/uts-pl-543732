@@ -83,7 +83,7 @@ jobs:
   push-to-ghcr:
     needs: [backend-test, frontend-build] # Only runs if tests & build pass!
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.base_ref == 'main')
     permissions:
       contents: read
       packages: write

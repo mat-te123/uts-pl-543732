@@ -5,8 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Vacant;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-
-
+use Illuminate\Support\Facades\Log;
 
 class VacantController extends Controller
 {
@@ -43,6 +42,7 @@ class VacantController extends Controller
                 'vacant' => $vacant
             ], Response::HTTP_OK);
         } else {
+            Log::warning('Vacant not found: ' . $id);
             return response()->json([
                 'Status' => "failed",
                 'Massage' => "data tidak ditemukan",

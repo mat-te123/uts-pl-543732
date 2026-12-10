@@ -1,0 +1,12 @@
+groups:
+  - name: service_availability_alerts
+    rules:
+      - alert: TargetLayananMati
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Target {{ $labels.job }} ({{ $labels.instance }}) tidak merespons (DOWN)"
+          description: "Target {{ $labels.job }} pada instance {{ $labels.instance }} berstatus DOWN selama lebih dari 30 detik."
+          first_action: "Tindakan pertama: Cek status container dengan 'docker compose ps' dan periksa log dengan 'docker compose logs -f <service>'."

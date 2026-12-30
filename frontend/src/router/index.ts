@@ -31,7 +31,6 @@ router.beforeEach((to, from) => {
   const requiresAuth = to.matched.some((record) => record.meta.requiresAuth)
   const isAuthenticated = TokenService.getToken() !== null
   console.log('requiresAuth:', requiresAuth, 'isAuthenticated:', isAuthenticated)
-  console.log('token:', TokenService.getToken())
 
   if (requiresAuth && !isAuthenticated) {
     return { name: 'Auth' }

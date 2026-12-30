@@ -15,6 +15,7 @@ build
 
 # Environment configuration files (handled via CI/CD or build arguments)
 .env
+.env.*
 .env.local
 .env.*.local
 
@@ -28,3 +29,7 @@ Dockerfile
 
 # Documentation
 README.md
+tests
+**/__tests__/**
+**/*.test.*
+**/*.spec.*

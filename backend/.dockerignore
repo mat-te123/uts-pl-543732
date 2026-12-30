@@ -1,9 +1,12 @@
 node_modules
 vendor
 .env
+.env.*
 .env.example
 .git
 .gitignore
+tests
+**/tests/**
 storage/*.sqlite
 storage/logs/*
 bootstrap/cache/*

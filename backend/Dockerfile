@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:php8.5-alpine AS base
+FROM dunglas/frankenphp:php8.5-alpine@sha256:8b15993933947cce4fa9dc1f071f4c97cb58642d5ec7dd72ff8145330ca41dc6 AS base
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ RUN install-php-extensions \
       opcache
 
 # Copy Composer binary from official image
-COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c /usr/bin/composer /usr/bin/composer
 
 
 # ── STAGE 2: Composer Dependencies ──────────────────────────────────────
@@ -41,6 +41,8 @@ COPY . /app
 RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache \
     && chown -R www-data:www-data /app/storage /app/bootstrap/cache \
     && chmod -R 775 /app/storage /app/bootstrap/cache
+
+USER www-data
 
 # Expose port 80 for HTTP traffic
 EXPOSE 80

@@ -5,7 +5,7 @@
 tree main API endpoint
 
 ```
-http://localhost:8000/api/vacants
+http://localhost:8001/api/vacants
 ```
 
 responds
@@ -28,7 +28,7 @@ responds
 ```
 
 ```
-http://localhost:8000/api/vacant/post
+http://localhost:8001/api/vacant/post
 ```
 
 responds
